@@ -50,3 +50,36 @@ docker image rm <id de l\'image>
 docker rmi <id de l\'image> 
 ```
 
+## lancer un conteneur et intéragir
+
+```bash
+docker run -it  <nom de l\'image> 
+```
+## Lancer un conteneur et le supprimer automatiquement 
+
+```bash
+docker run -it --rm <nom de l\'image>
+```
+
+## Redémarrer un conteneur
+
+```bash
+docker start <id conteneur>
+```
+## Arréter un conteneur
+
+```bash
+docker stop <id conteneur>
+```
+
+## Entrer et interagir dans un conteneur qui est déjà démarré
+
+```bash
+docker exec -it  <id conteneur> bash
+```
+
+Redémarrer et interagir dans un conteneur en ligne de commande
+
+```bash
+docker start -ai <id conteneur>
+```
