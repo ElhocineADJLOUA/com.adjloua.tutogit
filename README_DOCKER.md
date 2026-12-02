@@ -83,3 +83,43 @@ Redémarrer et interagir dans un conteneur en ligne de commande
 ```bash
 docker start -ai <id conteneur>
 ```
+
+## Volumes
+
+### Mappé
+
+ ```bash
+ docker run -it --rm <dossier local>:<dossier conteneur> <image>
+ ```
+
+ ### Managé
+
+Créer un volume 
+
+ ```bash
+ docker volume create <nom du volume>
+ ```
+Lister les volumes
+
+ ```bash
+ docker volume ls
+ ```
+
+Supprimer un volume
+
+ ```bash
+ docker volume rm <nom du volume>
+ ```
+
+ Lier un volume managé
+
+ ```bash
+ docker run -it --rm <nom volume>:<dossier conteneur> <image>
+```
+
+Information du volume
+
+```bash
+docker volume inspect <nom du volume>
+```
+
