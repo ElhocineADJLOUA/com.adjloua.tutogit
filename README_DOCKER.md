@@ -122,4 +122,12 @@ Information du volume
 ```bash
 docker volume inspect <nom du volume>
 ```
+## Mapper des ports
+Pour mapper le port entre la machine locale et le conteneur pour le serveur NGINX : -p 
+Port de la Machine locale : 9000
+Saparateur : ":"
+Porte de conteneur : 80
 
+```bash
+docker run  --rm -p 9000:80 nginx
+```
