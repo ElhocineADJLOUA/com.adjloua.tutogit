@@ -25,7 +25,7 @@ docker container ps -a
 ## Lister les images
 
 ```bash
-docker images ls
+docker image ls
 ```
 ```bash
 docker images
@@ -60,6 +60,22 @@ docker run -it  <nom de l\'image>
 ```bash
 docker run -it --rm <nom de l\'image>
 ```
+Exemple :
+
+```bash
+docker run --rm -it ubuntu:24.10
+```
+
+Détail de chaque option
+
+- docker run : télécharge l'image ubuntu:24.10 si elle n'est pas déjà présente en local, crée un nouveau conteneur et le démarre immédiatement.
+
+- --rm : supprime automatiquement le conteneur dès que vous le quittez (exit), afin de ne pas laisser de conteneurs arrêtés sur votre machine.
+
+- -it : combine -i (garde l'entrée standard ouverte pour taper des commandes) et -t (alloue un terminal interactif), ce qui vous donne l'invite de commande root@...:/#.
+
+- ubuntu:24.10 : désigne l'image officielle Ubuntu 24.10 (oracular) comme système de base du conteneur.
+
 
 ## Redémarrer un conteneur
 
@@ -122,69 +138,103 @@ Information du volume
 ```bash
 docker volume inspect <nom du volume>
 ```
-## Mapper des ports
+## Réseau
+### Mapper des ports
 Pour mapper le port entre la machine locale et le conteneur pour le serveur NGINX : -p 
 Port de la Machine locale : 9000
 Saparateur : ":"
 Porte de conteneur : 80
 
+
+```bash
+docker run  --rm -p <port local>:<port conteneur> <image>
+```
+
 ```bash
 docker run  --rm -p 9000:80 nginx
 ```
 
-# Conteneurs connectés (deux conteneurs)
+### Commandes bash pour tester les réseaux
 
-## Creation et l'initialisation d'un conteneur temporaire (avec suppression aprés l'exit)
-
-```bash
-docker run --rm -it ubuntu:24.10
-```
-
-Détail de chaque option
-
-- docker run : télécharge l'image ubuntu:24.10 si elle n'est pas déjà présente en local, crée un nouveau conteneur et le démarre immédiatement.
-
-- --rm : supprime automatiquement le conteneur dès que vous le quittez (exit), afin de ne pas laisser de conteneurs arrêtés sur votre machine.
-
-- -it : combine -i (garde l'entrée standard ouverte pour taper des commandes) et -t (alloue un terminal interactif), ce qui vous donne l'invite de commande root@...:/#.
-
-- ubuntu:24.10 : désigne l'image officielle Ubuntu 24.10 (oracular) comme système de base du conteneur.
+Installer ping et ip
 
 ```bash
-docker run  --rm -it ubuntu:24.10 
-```
-## Les actions à faire dans le conteneur
-Mise à jour de dépot 
-
-```bash
-apt update
+apt update && apt install -y iputils-ping iproute2
 ```
 
-Installer un paquet PING 
-    recevoir l'ip d'une machine
-
-```bash
-apt install -y iputils-ping
-```
-```bash
-ping -h
-```
-
-Installer un paquet ROUTE
-
-```bash
-apt install -y iproute2
-```
-```bash
-ip -h
-```
-Récuperer l'IP de la machine
+Afficher les adresses IP
 
 ```bash
 ip -c a
 ```
+
 Communiquer avec une machine
 
 ```bash
 ping 172.17.0.3
+```
+### Lister les réseaux
+
+```bash
+docker network ls
+```
+
+### Isoler un conteneur
+
+```bash
+docker run --rm -it --network=none <image>
+```
+
+
+### Créer un réseau bridge
+
+```bash
+docker network create --driver=bridge <nom du réseau> 
+```
+
+## Créer un conteneur et le connecter au meme temps (un réseau frtuis)
+
+```bash
+ docker run -it --rm --network=<nom du réseau> --name=<nom du conteneur> <image>
+```
+Exemple
+
+```bash
+ docker run -it --rm --network=fruits --name=pomme celtak/ubuntu-ping-ip
+```
+
+### Créer et ensuite connecter
+
+Créer le conteur 
+
+```bash
+docker run -it --rm --name=<nom du conteneur> <image>
+```
+Exemple
+```bash
+docker run -it --rm --name=poivron celtak/ubuntu-ping-ip
+```
+
+Connecter le conteneur
+
+```bash
+docker network connect <nom du réseau> <nom du conteneur> 
+```
+
+Exemple
+
+```bash
+docker network connect legumes poivron 
+```
+
+### Lister tous les conteneurs d'un réseau
+
+```bash
+docker network inspect <nom du réseau>
+```
+
+### Déconnecter les conteneurs d'un réseau
+
+```bash
+docker disconnect inspect <nom du réseau> <nom du conteneur>
 ```
