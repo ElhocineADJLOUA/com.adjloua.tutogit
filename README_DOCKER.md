@@ -131,3 +131,56 @@ Porte de conteneur : 80
 ```bash
 docker run  --rm -p 9000:80 nginx
 ```
+
+## Conteneurs connectés (deux conteneurs)
+
+Creation et l'initialisation d'un conteneur avec suppression aprés l'exit
+
+Détail de chaque option
+
+- docker run : télécharge l'image ubuntu:24.10 si elle n'est pas déjà présente en local, crée un nouveau conteneur et le démarre immédiatement.
+
+- --rm : supprime automatiquement le conteneur dès que vous le quittez (exit), afin de ne pas laisser de conteneurs arrêtés sur votre machine.
+
+- -it : combine -i (garde l'entrée standard ouverte pour taper des commandes) et -t (alloue un terminal interactif), ce qui vous donne l'invite de commande root@...:/#.
+
+- ubuntu:24.10 : désigne l'image officielle Ubuntu 24.10 (oracular) comme système de base du conteneur.
+
+```bash
+docker run  --rm -it ubuntu:24.10 
+```
+## Les actions à faire dans le conteneur
+Mise à jour de dépot 
+
+```bash
+Apt update
+```
+
+Installer un paquet PING 
+    recevoir l'ip d'une machine
+
+```bash
+apt install -y iputils-ping
+```
+```bash
+ping -h
+```
+
+Installer un paquet ROUTE
+
+```bash
+apt install -y iproute2
+```
+```bash
+ip -h
+```
+Récuperer l'IP de la machine
+
+```bash
+ip -c a
+```
+Communiquer avec une machine
+
+```bash
+ping 172.17.0.3
+```
