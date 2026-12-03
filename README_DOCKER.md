@@ -132,9 +132,13 @@ Porte de conteneur : 80
 docker run  --rm -p 9000:80 nginx
 ```
 
-## Conteneurs connectés (deux conteneurs)
+# Conteneurs connectés (deux conteneurs)
 
-Creation et l'initialisation d'un conteneur avec suppression aprés l'exit
+## Creation et l'initialisation d'un conteneur temporaire (avec suppression aprés l'exit)
+
+```bash
+docker run --rm -it ubuntu:24.10
+```
 
 Détail de chaque option
 
@@ -153,7 +157,7 @@ docker run  --rm -it ubuntu:24.10
 Mise à jour de dépot 
 
 ```bash
-Apt update
+apt update
 ```
 
 Installer un paquet PING 
