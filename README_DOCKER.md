@@ -105,7 +105,7 @@ docker start -ai <id conteneur>
 ### Mappé
 
  ```bash
- docker run -it --rm <dossier local>:<dossier conteneur> <image>
+ docker run -it --rm -v <dossier local>:<dossier conteneur> <image>
  ```
 
  ### Managé
@@ -237,4 +237,18 @@ docker network inspect <nom du réseau>
 
 ```bash
 docker disconnect inspect <nom du réseau> <nom du conteneur>
+```
+## DOcker file
+
+### Construire une image
+
+```bash
+docker build -t <image> .
+```
+
+### Ajouter l'image au Dockerhub
+
+```bash
+Docker tag <image> <repository du hub>
+Docker push <repository du hub>
 ```
