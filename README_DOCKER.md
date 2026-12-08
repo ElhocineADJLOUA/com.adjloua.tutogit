@@ -252,3 +252,109 @@ docker build -t <image> .
 Docker tag <image> <repository du hub>
 Docker push <repository du hub>
 ```
+## Compose.yml
+
+### Compose.yml simple
+
+```docker
+services :
+    <nom du service>:
+        image: <image de base>
+        container_name: <nom du coneteur>
+```
+
+### lancer le compose.yml
+
+```bash
+docker compose up
+```
+Lancer en arriere-plan : 
+
+```bash
+docker compose up -d
+```
+
+### Intéragir avec le conteneur
+
+```docker
+services :
+    <nom du service>:
+        image: <image de base>
+        container_name: <nom du coneteur>
+        stdin_open: true
+        tty: true
+```
+
+Ensuite utiliser la commande suivante :
+
+```bash
+docker exec -it <id ou le nom du conteneur> bash
+```
+
+### Arréter les conteneurs 
+
+```bash
+docker compose stop 
+```
+
+### Supprimer les conteneurs
+
+```bash
+docker compose rm 
+```
+
+### Volume mappé
+
+```docker
+services :
+    <nom du service>:
+        image: <image de base>
+        container_name: <nom du coneteur>
+        stdin_open: true
+        tty: true
+        volumes:
+            - <chemin du dossier local>:<chemin du dossier dans le conteneur>
+```
+
+### Volume managé
+
+```docker
+services :
+    <nom du service>:
+        image: <image de base>
+        container_name: <nom du coneteur>
+        stdin_open: true
+        tty: true
+        volumes:
+            - <nom du volume>:<chemin du dossier dans le conteneur>
+volumes:
+    <nom du volume>:
+```
+
+### Réseau
+
+Tous les conteneurs du compose.yml sont automatiquement connecté à un réseau.
+
+#### Réseau personnalisé 
+
+```docker
+services :
+    <nom du service 1>:
+        image: <image de base>
+        container_name: <nom du coneteur 1>
+        stdin_open: true
+        tty: true
+        networks:
+            - <nom du reseau>
+            
+    <nom du service 2>:
+        image: <image de base>
+        container_name: <nom du coneteur 2>
+        stdin_open: true
+        tty: true
+        networks:
+            - <nom du reseau>
+networks:
+    <nom du reseau>:
+        driver: <type du réseau>
+```
